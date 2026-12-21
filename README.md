@@ -4,7 +4,7 @@
 
 Review and optimize Time Machine backups on macOS. Inspect fixed exclusions, find paths that have disappeared, and choose which caches and logs to exclude while protecting known settings and AI memory.
 
-## Mac app (v2.0.0, build 8)
+## Mac app (v2.0.0)
 
 **Apple Silicon only, macOS 27.2.1 or later.** Download the ZIP from the [release](https://github.com/tks-f/macos-time-machine-optimizer/releases/tag/v2.0.0), verify it against SHA256SUMS, unzip and move the app to Applications. Before updating, unregister the old helper in Settings and quit the old app. Register the new helper after installation.
 
@@ -41,22 +41,22 @@ Build on Apple Silicon with macOS 27.2.1 or later (tested with Swift 6.4.4) usin
 
 ### What we verified
 
-We added and removed a test exclusion and undid both operations on a Mac with build 7. The fixed exclusion list matched after upgrading to build 8. A subsequent NAS backup omitted the excluded folder and retained a control file in a sibling folder. We restored that file to a separate location in Finder and verified both its bytes and SHA-256 against the original. We did not test a full Mac restore.
+We added and removed a test exclusion and undid both operations on a Mac running v2.0.0-rc.1. The fixed exclusion list matched after upgrading to v2.0.0. A subsequent NAS backup omitted the excluded folder and retained a control file in a sibling folder. We restored that file to a separate location in Finder and verified both its bytes and SHA-256 against the original. We did not test a full Mac restore.
 
-### Backup diagnostics (build 8)
+### Backup diagnostics
 
 Choose **Run diagnostics** to refresh. During preparation, **Interrupted backup cleanup** shows completed and remaining items, the percentage by count and the last recorded completion. Counts match the current inventory to logged completions on the active destination. Missing events can undercount progress. No percentage is shown when the inventory is unavailable. This is separate from overall backup progress and does not predict time remaining.
 
 The read-only query covers three hours or the current preparation period, whichever is longer. No background monitoring, deletion or raw log storage is involved.
 
-### Recommendations, disk usage and history (build 5)
+### Recommendations, disk usage and history
 
 - Select recommended targets in the filtered list to review regenerable caches and build products. Review optional cloud folders and logs individually. Use caution with Downloads and custom folders.
 - Measure visible or selected items on demand. Selection totals count nested paths once. Local disk usage can differ from actual backup savings.
 - History keeps up to 50 changes in local user preferences, including affected paths, times and operations. It starts with changes made in this version.
 - Confirm Undo for the latest registration or removal. Changed fixed exclusions, replaced destinations or failed safety checks stop the operation. Choose Full before restoring a Full-only exclusion. Cleanup, consolidation and incomplete changes cannot be undone. Undo changes exclusions only and cannot restore files or past backups.
 
-### Build 3 safeguards
+### Safeguards
 
 - Selecting a parent and its children adds only the parent. Existing registrations are preserved.
 - Folder additions are checked for nested Git metadata, AI settings and worktree markers. An incomplete check blocks the addition. Large cloud folders can take time to inspect.
