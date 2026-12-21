@@ -4,9 +4,13 @@
 
 Review and optimize Time Machine backups on macOS. Inspect fixed exclusions, find paths that have disappeared, and choose which caches and logs to exclude while protecting known settings and AI memory.
 
-## Mac app (v2.0.0-rc.1, build 7)
+## Mac app (v2.0.0, build 8)
 
-**Apple Silicon only, macOS 27.2.1 or later.** Download the ZIP from the [prerelease](https://github.com/tks-f/macos-time-machine-optimizer/releases/tag/v2.0.0-rc.1), verify it against SHA256SUMS, unzip and move the app to Applications. Before updating, unregister the old helper in Settings and quit the old app. Register the new helper after installation. NAS backup and restore have not been verified with build 7.
+**Apple Silicon only, macOS 27.2.1 or later.** Download the ZIP from the [release](https://github.com/tks-f/macos-time-machine-optimizer/releases/tag/v2.0.0), verify it against SHA256SUMS, unzip and move the app to Applications. Before updating, unregister the old helper in Settings and quit the old app. Register the new helper after installation.
+
+![TimeMachineSift overview in Japanese](docs/screenshots/overview-ja.png)
+
+[Backup diagnostics](docs/screenshots/diagnostics-ja.png) · [Settings](docs/screenshots/settings-ja.png)
 
 Local preview builds are read-only. Changing exclusions requires a notarized Developer ID Application build. See [signing and verification](docs/helper.md).
 
@@ -33,9 +37,13 @@ Build on Apple Silicon with macOS 27.2.1 or later (tested with Swift 6.4.4) usin
 - **Fixed exclusions** lists paths from Time Machine’s `SkipPaths` preference. **Cleanup** shows missing entries across that list, including entries outside the current profile. A missing candidate alone does not imply an existing exclusion.
 - Cleanup defaults to **Review and remove**. Select missing entries and confirm their removal. **Automatic** persists across launches and removes missing fixed paths recorded through Developer tools under your home on subsequent scans. A manually recreated exclusion at the same path can match that record.
 - Unavailable volumes under `/Volumes`, symlinks and access errors are excluded from cleanup. Removing an exclusion may make future data at that location eligible for backup. No user files are deleted.
-- Changes may prompt for administrator authorization. After an interruption, review the refreshed list for partial changes. The app uses the bundled Bash inventory, reads effective status with `tmutil`, and verifies fixed-path changes. Build 2 added and removed a disposable folder on a Mac. The original fixed list was verified afterward. A license file was recovered separately using Finder from a local Time Machine snapshot and compared byte for byte. Build 3 passed a post-reboot registration and removal test. Build 5 registered an empty test folder and restored the original fixed exclusions using Undo. Separately, Finder restored a public license file from an existing NAS backup to a new folder. Its contents and SHA-256 matched the local file. This verifies single-file recovery from that backup only.
+- Changes may prompt for administrator authorization. After an interruption, review the refreshed list for partial changes. The app uses the bundled Bash inventory, reads effective status with `tmutil`, and verifies fixed-path changes.
 
-### Backup diagnostics (build 8, in development)
+### What we verified
+
+We added and removed a test exclusion and undid both operations on a Mac with build 7. The fixed exclusion list matched after upgrading to build 8. A subsequent NAS backup omitted the excluded folder and retained a control file in a sibling folder. We restored that file to a separate location in Finder and verified both its bytes and SHA-256 against the original. We did not test a full Mac restore.
+
+### Backup diagnostics (build 8)
 
 Choose **Run diagnostics** to refresh. During preparation, **Interrupted backup cleanup** shows completed and remaining items, the percentage by count and the last recorded completion. Counts match the current inventory to logged completions on the active destination. Missing events can undercount progress. No percentage is shown when the inventory is unavailable. This is separate from overall backup progress and does not predict time remaining.
 

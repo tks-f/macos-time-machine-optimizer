@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v2.0.0 (2026-12-21)
+
+### TimeMachineSift 2.0.0 build 8
+
+- First stable Mac app release for Apple Silicon on macOS 27.2.1 or later. Review suggestions and disk usage, manage fixed exclusions, undo eligible changes and inspect Time Machine activity.
+- Verified a test exclusion and single-file recovery from the same NAS backup. The restored control file matched the original byte for byte.
 
 - Show interrupted backup cleanup progress during preparation in Japanese, English and Simplified Chinese. Match unique completions to the current destination and inventory, including preparation periods longer than three hours.
 
