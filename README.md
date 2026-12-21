@@ -8,9 +8,9 @@ Review and optimize Time Machine backups on macOS. Inspect fixed exclusions, fin
 
 **Apple Silicon only, macOS 27.2.1 or later.** Download the ZIP from the [release](https://github.com/tks-f/macos-time-machine-optimizer/releases/tag/v2.0.0), verify it against SHA256SUMS, unzip and move the app to Applications. Before updating, unregister the old helper in Settings and quit the old app. Register the new helper after installation.
 
-![TimeMachineSift overview in Japanese](docs/screenshots/overview-ja.png)
+![TimeMachineSift overview](docs/screenshots/overview-en.png)
 
-[Backup diagnostics](docs/screenshots/diagnostics-ja.png) · [Settings](docs/screenshots/settings-ja.png)
+[Backup diagnostics](docs/screenshots/diagnostics-en.png) · [Settings](docs/screenshots/settings-en.png)
 
 Local preview builds are read-only. Changing exclusions requires a notarized Developer ID Application build. See [signing and verification](docs/helper.md).
 

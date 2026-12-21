@@ -8,9 +8,9 @@ MacのTime Machineバックアップを最適化します。固定パスの除�
 
 **Apple Silicon専用、macOS 27.2.1以降。** [正式リリース](https://github.com/tks-f/macos-time-machine-optimizer/releases/tag/v2.0.0)からZIPを取得し、SHA256SUMSと照合してから展開し、アプリケーションに移動してください。更新時は先に旧版の設定でヘルパー登録を解除し、終了してください。新版で再登録します。
 
-![TimeMachineSiftの概要](docs/screenshots/overview-ja.png)
+![TimeMachineSiftの概要](docs/screenshots/overview-en.png)
 
-[バックアップ診断](docs/screenshots/diagnostics-ja.png) · [設定](docs/screenshots/settings-ja.png)
+[バックアップ診断](docs/screenshots/diagnostics-en.png) · [設定](docs/screenshots/settings-en.png)
 
 通常のローカルビルドは読み取り専用です。スキャンと候補の確認ができます。実機の除外変更には Developer ID Application で署名・公証したアプリが必要です。
 
